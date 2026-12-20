@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MonsterCaptureSim.Tests/MonsterCaptureSim.Tests.csproj" />
+  <Project Path="MonsterCaptureSim/MonsterCaptureSim.csproj" />
+</Solution>
