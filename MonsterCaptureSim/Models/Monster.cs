@@ -4,7 +4,7 @@ namespace MonsterCaptureSim.Models;
 
 public abstract class Monster(string name)
 {
-    private readonly string Name = name;
+    public string Name { get; } = name;
     public abstract int CatchRate { get; }
     public abstract int PointValue { get; }
 
