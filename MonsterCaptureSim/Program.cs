@@ -1,6 +1,7 @@
 ﻿using MonsterCaptureSim.Services;
 using MonsterCaptureSim.Models;
 using MonsterCaptureSim.Interfaces;
+using MonsterCaptureSim.Data;
 
 Random random = new Random();
 IEncounterGenerator encounterGenerator = new RandomEncounterGenerator(random);
@@ -74,5 +75,40 @@ else
     else
     {
         Console.WriteLine("No monsters captured. Better luck next time!");
+    }
+
+    Console.Write("Please enter your name: ");
+    string? playerName = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(playerName))
+    {
+        playerName = "Player";
+    }
+
+    ILeaderboardStore leaderboardStore = new JsonLeaderboardStore("leaderboard.json");
+    bool saveSuccess = await leaderboardStore.SaveLeaderboardEntryAsync(new LeaderboardEntry(playerName, gameEngine.CurrentSession.TotalPoints));
+    if (saveSuccess)
+    {
+        Console.WriteLine("Score saved to leaderboard!");
+    }
+    else
+    {
+        Console.WriteLine("Error...Could not save score.");
+    }
+
+    List<LeaderboardEntry> leaderboardEntries = await leaderboardStore.LoadLeaderboardAsync();
+    if (leaderboardEntries.Count == 0)
+    {
+        Console.WriteLine("=== NO LEADERBOARD CURRENTLY ===");
+    }
+    else
+    {
+        List<LeaderboardEntry> topEntries = leaderboardEntries.OrderByDescending(entry => entry.Score).Take(5).ToList();
+
+        Console.WriteLine("=== TOP SCORES ===");
+        for (int i = 0; i < topEntries.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {topEntries[i].PlayerName}: {topEntries[i].Score}");
+        }
     }
 }
