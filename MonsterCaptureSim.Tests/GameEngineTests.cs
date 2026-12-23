@@ -42,7 +42,7 @@ public class GameEngineTests
         gameEngine.TryCaptureCurrentMonster();
 
         // Assert
-        Assert.AreEqual(1, gameEngine.CurrentSession.CapturedMonsters.Count);
+        Assert.HasCount(1, gameEngine.CurrentSession.CapturedMonsters);
     }
 
     [TestMethod]
@@ -94,7 +94,7 @@ public class GameEngineTests
         gameEngine.TryCaptureCurrentMonster();
 
         // Assert
-        Assert.AreEqual(0, gameEngine.CurrentSession.CapturedMonsters.Count);
+        Assert.HasCount(0, gameEngine.CurrentSession.CapturedMonsters);
     }
 
     [TestMethod]
